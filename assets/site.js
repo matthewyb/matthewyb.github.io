@@ -24,16 +24,18 @@ function enterSite(event){
  });
 }
 entryButtons.forEach(button=>button.addEventListener('click',enterSite));
-enter.addEventListener('keydown',event=>{
+document.addEventListener('keydown',event=>{
+ if(enter.inert)return;
  const [first,last]=entryButtons;
  if(event.key==='Escape'&&first!==last){event.preventDefault();last.click()}
- else if(event.key==='Tab'&&document.activeElement===(event.shiftKey?first:last)){
-  event.preventDefault();(event.shiftKey?last:first).focus();
+ else if(event.key==='Tab'){
+  const outside=!enter.contains(document.activeElement),wrap=document.activeElement===(event.shiftKey?first:last);
+  if(outside||wrap){event.preventDefault();(event.shiftKey?last:first).focus()}
  }
 });
 nav.inert=main.inert=true;
 enter.hidden=false;
-entryButtons[0].focus({preventScroll:true});
+requestAnimationFrame(()=>entryButtons[0].focus({preventScroll:true}));
 const slider=document.querySelector('#level'),readout=slider.nextElementSibling;
 function setVolume(){
  const value=slider.value+'%';

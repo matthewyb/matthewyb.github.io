@@ -35,8 +35,10 @@ class SitePolishTests(unittest.TestCase):
 
     def test_entry_traps_focus_and_supports_escape(self):
         script = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("document.addEventListener('keydown'", script)
         self.assertIn("event.key==='Escape'", script)
         self.assertIn("event.key==='Tab'", script)
+        self.assertIn("!enter.contains(document.activeElement)", script)
         self.assertIn("event.shiftKey", script)
 
     def test_font_faces_have_explicit_weights_and_swap(self):
