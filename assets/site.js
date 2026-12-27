@@ -134,7 +134,7 @@ function paint(now){
  dissolve(Math.max((1-intro)**1.55,clamp(t/.55)));
 }
 if(logo.complete)sample();else logo.addEventListener('load',sample,{once:true});
-entryButtons.forEach(button=>button.addEventListener('click',()=>{started=performance.now()+330;schedule()}));
+ // Initial logo reveal is handled by logo.js.
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure);document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}else schedule()});document.fonts.ready.then(measure);
 for(const el of document.querySelectorAll('.hero,.world')){
  el.onpointermove=e=>{
