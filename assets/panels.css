@@ -15,7 +15,6 @@ html.panel-desktop body{position:fixed;inset:0}
 .panel-controls button{min-width:46px;min-height:44px;border:1px solid #ffffff40;border-radius:24px;background:#101010;color:#eee;cursor:pointer;font:inherit}
 .panel-controls button:disabled{opacity:.38;cursor:default}
 .panel-controls output{min-width:48px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:reduce){.panel-desktop #top > .desktop-panel{transition:none}}
 
 .desktop-cue,.panel-desktop .mobile-cue{display:none}.panel-desktop .desktop-cue{display:inline}
 
@@ -26,7 +25,6 @@ html.panel-desktop body{position:fixed;inset:0}
 .panel-controls button:first-child{left:0;border-left:0;border-radius:0 30px 30px 0}.panel-controls button:last-child{right:0;border-right:0;border-radius:30px 0 0 30px}
 .panel-controls button:first-child:hover{transform:translate(6px,-50%)}.panel-controls button:last-child:hover{transform:translate(-6px,-50%)}.panel-controls button:hover{border-color:#ffffffa0}.panel-controls button:disabled{visibility:hidden}
 .panel-controls output{position:fixed;z-index:5;bottom:19px;left:50%;transform:translateX(-50%);font:500 13px var(--reading);color:#c9c9c9}
-@media(prefers-reduced-motion:reduce){.panel-desktop #top > .desktop-panel,.panel-controls button{transition:none}}
 
 
 .panel-desktop #top > .desktop-panel{opacity:1;transition:transform .38s cubic-bezier(.22,.72,.25,1),visibility 0s .38s}
@@ -35,7 +33,6 @@ html.panel-desktop body{position:fixed;inset:0}
 .panel-controls button{touch-action:none;cursor:grab}.panel-controls button:active{cursor:grabbing}
 @media(width < 1000px){.panel-desktop #top{height:100dvh}.panel-desktop #top > .desktop-panel{top:145px;bottom:57px}.panel-desktop .panel-controls button{width:48px;height:48px}}
 @media(width < 650px){.panel-desktop .panel-controls button{top:auto;bottom:4px;transform:none}.panel-desktop .panel-controls button:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){.panel-desktop #top > .desktop-panel{transition:none}}
 
 
 /* Compact biography only in the desktop panel. */
@@ -104,4 +101,3 @@ html.panel-desktop body{position:fixed;inset:0}
 .panel-desktop #top > .desktop-panel.pulling{transform:translate3d(var(--pull-x),0,0) perspective(1350px) rotateY(var(--pull-angle,0deg)) scale(var(--pull-scale,1));filter:brightness(var(--pull-light,1));transition:none}
 .panel-desktop #top > .desktop-panel.folding{visibility:visible;transition:none}
 .panel-controls button{transition:transform .28s cubic-bezier(.18,.8,.32,1.24),border-color .22s}
-@media(prefers-reduced-motion:reduce){.panel-desktop #top > .desktop-panel,.panel-controls button{transition:none}}
