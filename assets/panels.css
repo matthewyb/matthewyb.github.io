@@ -1,0 +1,107 @@
+html.panel-desktop,html.panel-desktop body{overflow:clip;overscroll-behavior:none}
+html.panel-desktop body{position:fixed;inset:0}
+.panel-desktop #top{height:calc(100dvh / .9);position:relative;overflow:hidden}
+.panel-desktop #top > :is(section,footer){display:none}
+.panel-desktop #top > .desktop-panel{display:block;position:absolute;inset:89px 0 76px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;transform:translateX(calc(var(--direction,1) * 9vw));opacity:0;visibility:hidden;transition:transform .42s cubic-bezier(.22,.76,.26,1),opacity .31s,visibility 0s .42s;padding-block:clamp(28px,6vh,78px);border-top:0;outline:none}
+.panel-desktop #top > .desktop-panel.current{visibility:visible;opacity:1;transform:none;transition-delay:0s;z-index:2}
+.panel-desktop #top > .hero.desktop-panel{display:grid;min-height:0;padding:12px 0 55px;align-items:center}
+.panel-desktop #top > #about.desktop-panel{display:grid}
+.panel-desktop #about header{top:0}
+.panel-desktop #top .hero .scroll{bottom:4px}
+.panel-desktop #top .hero .scroll::after{display:none}
+.panel-desktop .section::after,.panel-desktop #progress{display:none}
+.panel-controls{display:none}
+.panel-desktop .panel-controls:not([hidden]){display:flex;position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);align-items:center;gap:14px;color:#d0d0d0;font:500 13px var(--reading)}
+.panel-controls button{min-width:46px;min-height:44px;border:1px solid #ffffff40;border-radius:24px;background:#101010;color:#eee;cursor:pointer;font:inherit}
+.panel-controls button:disabled{opacity:.38;cursor:default}
+.panel-controls output{min-width:48px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.panel-desktop #top > .desktop-panel{transition:none}}
+
+.desktop-cue,.panel-desktop .mobile-cue{display:none}.panel-desktop .desktop-cue{display:inline}
+
+.panel-desktop #top > .desktop-panel{transform:translateX(calc(var(--side,1) * 105vw));transition:transform .58s cubic-bezier(.72,0,.24,1),opacity .45s,visibility 0s .58s}
+.panel-desktop #top > .desktop-panel.current{transform:translateX(0);transition-delay:0s}
+.panel-desktop .panel-controls:not([hidden]){display:contents}
+.panel-controls button{position:fixed;z-index:6;top:50%;transform:translateY(-50%);width:clamp(54px,7vw,108px);height:60px;border:1px solid #ffffff43;background:#0b0b0b;color:#eee;font-size:clamp(24px,3vw,42px);transition:transform .22s ease,border-color .22s ease}
+.panel-controls button:first-child{left:0;border-left:0;border-radius:0 30px 30px 0}.panel-controls button:last-child{right:0;border-right:0;border-radius:30px 0 0 30px}
+.panel-controls button:first-child:hover{transform:translate(6px,-50%)}.panel-controls button:last-child:hover{transform:translate(-6px,-50%)}.panel-controls button:hover{border-color:#ffffffa0}.panel-controls button:disabled{visibility:hidden}
+.panel-controls output{position:fixed;z-index:5;bottom:19px;left:50%;transform:translateX(-50%);font:500 13px var(--reading);color:#c9c9c9}
+@media(prefers-reduced-motion:reduce){.panel-desktop #top > .desktop-panel,.panel-controls button{transition:none}}
+
+
+.panel-desktop #top > .desktop-panel{opacity:1;transition:transform .38s cubic-bezier(.22,.72,.25,1),visibility 0s .38s}
+.panel-desktop #top > .desktop-panel.current{transition-delay:0s}
+.panel-desktop #top > .desktop-panel.pulling{visibility:visible;transition:none;transform:translate3d(var(--pull-x),0,0)}
+.panel-controls button{touch-action:none;cursor:grab}.panel-controls button:active{cursor:grabbing}
+@media(width < 1000px){.panel-desktop #top{height:100dvh}.panel-desktop #top > .desktop-panel{top:145px;bottom:57px}.panel-desktop .panel-controls button{width:48px;height:48px}}
+@media(width < 650px){.panel-desktop .panel-controls button{top:auto;bottom:4px;transform:none}.panel-desktop .panel-controls button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.panel-desktop #top > .desktop-panel{transition:none}}
+
+
+/* Compact biography only in the desktop panel. */
+@media (min-width:700px){
+ .panel-desktop #top > #about.desktop-panel{grid-template-columns:minmax(0,.78fr) minmax(0,1.65fr);gap:clamp(18px,3vw,48px);align-content:center;padding-block:clamp(12px,2.2vh,28px)}
+ .panel-desktop #about header{position:static;margin:0}
+ .panel-desktop #about h2{font-size:clamp(33px,4.1vw,64px);margin-top:16px}
+ .panel-desktop #about .about-portrait{width:clamp(120px,min(16vw,22vh),215px);margin-top:19px}
+ .panel-desktop #about .story{max-width:68ch;padding-inline:clamp(14px,1.8vw,28px) 6px;font-size:clamp(15px,1.15vw,18px);line-height:1.46}
+ .panel-desktop #about .story p,.panel-desktop #about .story p:last-child{line-height:inherit;margin:0 0 .72em}
+ .panel-desktop #about .story p:last-child{margin-bottom:0}
+}
+@media (min-width:700px) and (max-height:810px){
+ .panel-desktop #top > #about.desktop-panel{align-content:start}
+ .panel-desktop #about .story{font-size:clamp(14px,1.05vw,16px);line-height:1.38}
+ .panel-desktop #about .story p{margin-bottom:.56em}
+}
+@media (700px <= width < 860px){
+ .panel-desktop #top > #about.desktop-panel{top:134px;bottom:46px}
+ .panel-desktop #top > #about.desktop-panel{width:calc(100% - 116px);grid-template-columns:minmax(130px,.52fr) minmax(0,1.7fr);gap:14px;padding-block:10px}
+ .panel-desktop #about h2{font-size:33px!important}
+ .panel-desktop #about .story{font-size:14px;line-height:1.34;padding-inline:0 3px}
+ .panel-desktop #about .story p{margin-bottom:.5em}
+}
+@media (max-width:699px){.panel-desktop #top > #about.desktop-panel{display:block}}
+
+
+@media (min-width:600px) and (max-width:960px){
+ .panel-desktop #top > #about.desktop-panel{display:grid;grid-template-columns:minmax(102px,.46fr) minmax(0,1.85fr);align-content:start;align-items:start;gap:12px;width:calc(100% - 100px);top:134px;bottom:48px;padding-block:10px}
+ .panel-desktop #about header{position:static;margin:0}
+ .panel-desktop #about h2{font-size:clamp(24px,4vw,40px)!important;margin-top:13px}
+ .panel-desktop #about .about-portrait{width:min(100%,150px);margin-top:15px}
+ .panel-desktop #about .story{font-size:clamp(14px,1.65vh,16px);line-height:1.36;padding-inline:0;margin:0;max-width:none}
+ .panel-desktop #about .story p,.panel-desktop #about .story p:last-child{margin:0 0 .55em;line-height:inherit}
+ .panel-desktop #about .story p:last-child{margin-bottom:0}
+}
+@media (min-width:600px) and (max-width:960px) and (max-height:600px){
+ .panel-desktop #top > #about.desktop-panel{top:123px;bottom:40px;width:calc(100% - 86px);padding-block:6px}
+ .panel-desktop #about .story{line-height:1.27}
+ .panel-desktop #about .story p,.panel-desktop #about .story p:last-child{margin-bottom:.28em}
+}
+
+
+/* Give the biography its full column; do not create an inner scroll box. */
+.panel-desktop #about .story{height:auto;max-height:none;min-width:0;overflow:visible;overflow-wrap:anywhere}
+@media(width < 700px){
+ .panel-desktop #top > #about.desktop-panel{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;width:calc(100% - 36px);top:115px;bottom:53px;padding:8px 0}
+ .panel-desktop #about header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;position:static;margin:0}
+ .panel-desktop #about header .num{grid-column:1}
+ .panel-desktop #about h2{grid-column:1;font-size:clamp(22px,5vw,32px)!important;margin:3px 0 0;line-height:1.06}
+ .panel-desktop #about .about-portrait{grid-column:2;grid-row:1/3;width:clamp(42px,10vw,66px);margin:0}
+ .panel-desktop #about .story{max-width:none;padding:0 3px;font-size:clamp(13px,2.4vw,15px);line-height:1.35}
+ .panel-desktop #about .story p,.panel-desktop #about .story p:last-child{margin:0 0 .5em;line-height:inherit}
+ .panel-desktop #about .story p:last-child{margin:0}
+}
+@media (width < 700px) and (height <= 650px){
+ .panel-desktop #top > #about.desktop-panel{gap:8px;top:113px}
+ .panel-desktop #about .story{font-size:13px;line-height:1.28}
+ .panel-desktop #about .story p:not(:last-child){margin-bottom:.33em}
+}
+
+
+.panel-desktop #top{isolation:isolate}
+.panel-desktop #top > .desktop-panel{transition:transform .66s cubic-bezier(.2,.75,.24,1),filter .58s ease,visibility 0s .66s;filter:none;backface-visibility:hidden}
+.panel-desktop #top > .desktop-panel.current{transition-delay:0s}
+.panel-desktop #top > .desktop-panel.pulling{transform:translate3d(var(--pull-x),0,0) perspective(1350px) rotateY(var(--pull-angle,0deg)) scale(var(--pull-scale,1));filter:brightness(var(--pull-light,1));transition:none}
+.panel-desktop #top > .desktop-panel.folding{visibility:visible;transition:none}
+.panel-controls button{transition:transform .28s cubic-bezier(.18,.8,.32,1.24),border-color .22s}
+@media(prefers-reduced-motion:reduce){.panel-desktop #top > .desktop-panel,.panel-controls button{transition:none}}

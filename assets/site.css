@@ -226,4 +226,39 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.*/
 @font-face{font-family:'Google Sans Flex';font-weight:100 900;font-display:swap;src:url(fonts/google-sans-flex.woff2) format('woff2')}
-body,.eyebrow,.num,.world small,.link span:first-child,.volume .sound,.volume output,footer{font-family:'Google Sans Flex',Arial,sans-serif}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format('woff2')}
+:root{--reading:'Inter',Arial,sans-serif;--display:'Space Grotesk',Arial,sans-serif;--label:ui-monospace,Consolas,monospace}
+body,button,input,output,.story,.copy,.world p,.navlinks a,.volume .sound,.enter-hint{font-family:var(--reading)}
+.section h2,#about h2,#about h2 em,.world h3,.logo,.links .link,.track-meta strong,.hero .lead{font-family:var(--display);font-style:normal;font-weight:600;letter-spacing:-.035em}
+#about h2 em{font-size:1em;color:#c4c4c4}
+.hero .lead{font-size:clamp(18px,1.65vw,24px);font-weight:500;letter-spacing:-.025em}
+.story p,.story p:last-child{font-family:var(--reading);font-size:inherit;line-height:1.72;letter-spacing:-.012em}.story strong{font-weight:600}
+.eyebrow,.num,.world small,.links .link span:first-child,.volume output,.hero .scroll,footer,.enter-actions button{font-family:var(--label);letter-spacing:.08em}
+.num,.world small,.volume output{font-variant-numeric:tabular-nums}
+
+/* Off the Clock */
+#world .off-head{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:16px clamp(24px,5vw,88px);align-items:start}
+#top .section .num{color:#d4d4d4;font:600 clamp(14px,1.35vw,18px)/1.3 var(--reading);letter-spacing:-.015em}
+#top .section-no{color:#929292;font-variant-numeric:tabular-nums;margin-right:.32em}
+#world .off-label{padding-top:.5em}
+#world .world small,#top .hero .scroll{font:600 clamp(13px,1.1vw,15px)/1.3 var(--reading);letter-spacing:0;text-transform:none;color:#c7c7c7}
+#top .hero .scroll:is(:hover,:focus-visible){color:#fff}
+#world .off-head h2{font-size:clamp(42px,6.8vw,100px);line-height:1;letter-spacing:-.05em;margin:0;text-wrap:initial}
+#world .off-line{display:block}
+#world .worlds{margin-top:clamp(30px,5.2vw,76px)}
+#world .world h3{font-size:clamp(23px,3.15vw,42px);font-weight:620;line-height:1.04;letter-spacing:-.04em}
+#world .world p{margin-top:9px}
+#top footer{column-gap:18px}
+#top footer span:last-child{white-space:nowrap}
+#about .about-portrait{display:block;width:clamp(190px,22vw,280px);max-width:100%;height:auto;margin-top:clamp(20px,2.2vw,32px);border-radius:50%}
+@media(min-width:961px) and (max-height:820px){#about header{top:clamp(110px,16vh,132px)}#about .about-portrait{width:clamp(145px,35vh,240px)}}
+@media(max-width:960px){#about .about-portrait{width:clamp(184px,51vw,236px)}}
+@media(max-width:800px){
+  #world .off-head{grid-template-columns:minmax(0,1fr)}
+  #world .off-label{padding:0}
+  #world .off-head h2{font-size:clamp(33px,9.7vw,70px)!important}
+}
+
+/* Slightly wider framing on desktop; keep phone sizing unchanged. */
+@media(min-width: 1000px){html{zoom:90%}}

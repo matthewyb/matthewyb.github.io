@@ -10,7 +10,7 @@ function toggle(){
 audio.onplay=audio.onplaying=audio.onpause=sync;
 audio.onerror=unavailable;
 play.onclick=sound.onclick=toggle;
-const nav=document.querySelector('nav'),main=document.querySelector('main'),entryButtons=[...enter.querySelectorAll('button')];
+const nav=document.querySelector('nav'),main=document.querySelector('main'),entryButtons=[...enter.querySelectorAll('button')].filter(button=>button.dataset.sound==='off'||!document.documentElement?.classList.contains('silent-release'));
 // Enable the modal only after its close handler exists. The bare document stays navigable.
 function enterSite(event){
  enter.classList.add('hide');enter.inert=true;
@@ -19,7 +19,11 @@ function enterSite(event){
  if(event.currentTarget.dataset.sound!=='off')toggle();
  requestAnimationFrame(()=>{
   const target=sections.find(([link])=>link.hash===location.hash)?.[1];
-  target?.scrollIntoView({behavior:'instant'});
+  if(target&&!document.documentElement?.classList.contains('panel-desktop')){
+   target.scrollIntoView({behavior:'instant'});
+   const heading=target.querySelector('h1,h2');
+   if(heading){if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}
+  }
   measureMenu();
  });
 }
@@ -27,7 +31,7 @@ entryButtons.forEach(button=>button.addEventListener('click',enterSite));
 document.addEventListener('keydown',event=>{
  if(enter.inert)return;
  const [first,last]=entryButtons;
- if(event.key==='Escape'&&first!==last){event.preventDefault();last.click()}
+ if(event.key==='Escape'){event.preventDefault();last.click()}
  else if(event.key==='Tab'){
   const outside=!enter.contains(document.activeElement),wrap=document.activeElement===(event.shiftKey?first:last);
   if(outside||wrap){event.preventDefault();(event.shiftKey?last:first).focus()}
@@ -58,7 +62,7 @@ menu.onpointerup=e=>{if(menu.hasPointerCapture(e.pointerId))point(e)?.click()};
 menu.onlostpointercapture=()=>{menu.classList.remove('is-pressing');menuLinks.forEach(a=>a.classList.remove('is-under'));aimTab(menu.querySelector('.active'))};
 const sections=menuLinks.map(link=>[link,document.querySelector(link.hash)]);let sectionTops=[],menuFrame=0;
 function measureMenu(){sectionTops=sections.map(([link,section])=>[link,section?.offsetTop??Infinity]);syncMenu()}
-function syncMenu(){menuFrame=0;let active=menuLinks[0],line=scrollY+Math.max(innerHeight*.38,nav.getBoundingClientRect().bottom+12);for(const [link,top] of sectionTops)if(top<=line)active=link;if(!active.classList.contains('active'))setActive(active);else aimTab(active)}
+function syncMenu(){menuFrame=0;if(document.documentElement?.classList.contains('panel-desktop'))return;let active=menuLinks[0],line=scrollY+Math.max(innerHeight*.38,nav.getBoundingClientRect().bottom+12);for(const [link,top] of sectionTops)if(top<=line)active=link;if(!active.classList.contains('active'))setActive(active);else aimTab(active)}
 function scheduleMenu(){if(!menuFrame&&!pendingTab)menuFrame=requestAnimationFrame(syncMenu)}
 let pendingTab=null,tabTimer;
 function selectTab(link){pendingTab=link;setActive(link);clearTimeout(tabTimer);tabTimer=setTimeout(()=>{pendingTab=null;syncMenu()},1300)}
@@ -68,12 +72,20 @@ menuLinks.forEach(link=>link.addEventListener('click',()=>selectTab(link)));
 addEventListener('scroll',scheduleMenu,{passive:true});
 addEventListener('scrollend',()=>{pendingTab=null;syncMenu()});
 addEventListener('resize',measureMenu);requestAnimationFrame(measureMenu);document.fonts.ready.then(measureMenu);
-const c=document.querySelector('#snow'),x=c.getContext('2d'),snowMotion=matchMedia('(prefers-reduced-motion: reduce)');let flakes=[],snowFrame=0,snowLast=0;
+const c=document.querySelector('#snow'),x=c.getContext('2d'),snowMotion=matchMedia('(prefers-reduced-motion: reduce)'),snowHero=document.querySelector('.hero');let flakes=[],snowFrame=0,snowLast=0,snowVisible=false;
 function size(){if(flakes.length&&c.width===innerWidth&&c.height===innerHeight)return;c.width=innerWidth;c.height=innerHeight;flakes=Array.from({length:Math.min(90,innerWidth/10)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+.4,s:Math.random()*.45+.15,d:Math.random()-.5}));}
-function snowStart(){if(!snowFrame&&enter.inert&&!document.hidden&&!snowMotion.matches){snowLast=0;snowFrame=requestAnimationFrame(draw)}}
-function snowStop(){if(snowFrame)cancelAnimationFrame(snowFrame);snowFrame=0;}
-function draw(now){snowFrame=0;if(document.hidden||snowMotion.matches)return;const step=snowLast?Math.min(2,(now-snowLast)/16.667):1;snowLast=now;x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';for(const f of flakes){x.globalAlpha=.08+f.r/10;x.beginPath();x.arc(f.x,f.y,f.r*.72,0,7);x.fill();f.y+=f.s*step;f.x+=f.d*.15*step;if(f.y>c.height+3){f.y=-3;f.x=Math.random()*c.width}}snowFrame=requestAnimationFrame(draw)}
+function snowReady(){return x&&snowVisible&&enter.inert&&!document.hidden&&!snowMotion.matches}
+function snowStart(){if(!snowFrame&&snowReady()){snowLast=0;snowFrame=requestAnimationFrame(draw)}}
+function snowStop(){if(snowFrame)cancelAnimationFrame(snowFrame);snowFrame=0;x?.clearRect(0,0,c.width,c.height)}
+function snowVisibility(visible){snowVisible=visible;if(snowReady())snowStart();else snowStop()}
+function draw(now){snowFrame=0;if(!snowReady())return;const step=snowLast?Math.min(2,(now-snowLast)/16.667):1;snowLast=now;x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';for(const f of flakes){x.globalAlpha=.08+f.r/10;x.beginPath();x.arc(f.x,f.y,f.r*.72,0,7);x.fill();f.y+=f.s*step;f.x+=f.d*.15*step;if(f.y>c.height+3){f.y=-3;f.x=Math.random()*c.width}}snowFrame=requestAnimationFrame(draw)}
 addEventListener('resize',size);document.addEventListener('visibilitychange',()=>document.hidden?snowStop():snowStart());snowMotion.addEventListener('change',()=>snowMotion.matches?snowStop():snowStart());size();
+// The fixed canvas belongs to the hero: stop rendering once that scene leaves the viewport.
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>snowVisibility(entry.isIntersecting)).observe(snowHero);
+else{
+ const checkSnow=()=>{const rect=snowHero.getBoundingClientRect();snowVisibility(rect.bottom>0&&rect.top<innerHeight)};
+ addEventListener('scroll',checkSnow,{passive:true});addEventListener('resize',checkSnow);checkSnow();
+}
 entryButtons.forEach(button=>button.addEventListener('click',snowStart,{once:true}));
 
 (()=>{
@@ -135,7 +147,7 @@ for(const el of document.querySelectorAll('.hero,.world')){
 }
 hero.onpointerleave=()=>logo.style.transform='';
 // Keep natural word spacing and wrapping, including on narrow screens.
-for(const title of document.querySelectorAll('#world h2,#links h2')){
+for(const title of document.querySelectorAll('#links h2')){
  const words=title.textContent.split(' ');title.replaceChildren();
  words.forEach((word,i)=>{const span=document.createElement('span');span.className='beat';span.textContent=word;if(i)title.append(' ');title.append(span)})
 }
@@ -190,7 +202,7 @@ function update(){
  if(!song.error&&meta.textContent!==label)meta.textContent=label;
  if(g&&!raf&&visible&&!document.hidden&&!reduce.matches)draw();
 }
-for(const btn of [entryButtons[0],ring,sound])btn.addEventListener('click',connect,{capture:true});
+for(const btn of [entryButtons.find(b=>b.dataset.sound==='on'),ring,sound])btn?.addEventListener('click',connect,{capture:true});
 for(const type of ['timeupdate','play','playing','pause','volumechange','loadedmetadata'])song.addEventListener(type,update);
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible&&raf){cancelAnimationFrame(raf);raf=0}update()}).observe(panel);
 else visible=true;
