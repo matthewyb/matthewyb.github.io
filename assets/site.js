@@ -10,7 +10,7 @@ function toggle(){
 audio.onplay=audio.onplaying=audio.onpause=sync;
 audio.onerror=unavailable;
 play.onclick=sound.onclick=toggle;
-const nav=document.querySelector('nav'),main=document.querySelector('main'),entryButtons=[...enter.querySelectorAll('button')].filter(button=>button.dataset.sound==='off'||!document.documentElement?.classList.contains('silent-release'));
+const nav=document.querySelector('nav'),main=document.querySelector('main'),entryButtons=[...enter.querySelectorAll('button')];
 // Enable the modal only after its close handler exists. The bare document stays navigable.
 function enterSite(event){
  enter.classList.add('hide');enter.inert=true;
