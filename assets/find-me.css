@@ -1,0 +1,12 @@
+/* Find Me: compact two-column directory with a full-width player. */
+#links .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#links .links .link{grid-template-columns:23px minmax(0,1fr) auto;min-height:54px;gap:8px;padding:0 11px!important;border-color:#ffffff29!important;border-radius:10px;background:#131313;font-size:clamp(16px,1.65vw,26px);--link-glow:#ffffff2e}
+#links .link b{width:28px;height:28px;border-radius:8px}
+#links .link:is(:hover,:focus-visible){transform:translateY(-2px);background:#252525;border-color:#ffffff8c!important;box-shadow:0 5px 14px #0008!important}
+#links .link:is(:hover,:focus-visible) b{transform:translate(2px,-2px);background:#fff;color:#111!important}
+#links .link:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#links .music{max-width:none;margin-top:18px;padding:12px 14px;border-radius:12px;background:#131313;border-color:#ffffff30;transition:border-color .25s ease,background-color .25s ease}
+#links .music:has(#play[aria-label="Pause music"]){background:#1c1c1c;border-color:#ffffff89}
+#links .music .play{background:conic-gradient(#fff var(--played,0%),#ffffff2c 0)}
+@media(max-width:600px){#links .links{grid-template-columns:minmax(0,1fr)}#links .links .link{min-height:48px}}
+@media(prefers-reduced-motion:reduce){#links .link:is(:hover,:focus-visible),#links .link:is(:hover,:focus-visible) b{transform:none}#links .music{transition:none}}

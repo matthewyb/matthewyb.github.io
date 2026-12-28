@@ -1,5 +1,5 @@
 const enter=document.querySelector('#enter'),audio=document.querySelector('#audio'),play=document.querySelector('#play'),status=document.querySelector('#status');const sound=document.querySelector('#sound');
-function sync(){const off=audio.paused;play.textContent=off?'▶':'Ⅱ';play.ariaLabel=off?'Play music':'Pause music';sound.textContent=off?'play music':'pause music'}
+function sync(){const off=audio.paused;play.textContent=off?'▶':'Ⅱ';play.ariaLabel=off?'Play music':'Pause music';sound.textContent=off?'play music':'pause music';sound.setAttribute('aria-pressed',String(!off))}
 function unavailable(){sync();status.textContent='audio unavailable'}
 function toggle(){
  if(!audio.paused){audio.pause();return}
@@ -52,6 +52,24 @@ slider.oninput=setVolume;
 setVolume();
 
 const menu=document.querySelector('.navlinks'),menuLinks=[...menu.querySelectorAll('a')],indicator=menu.querySelector('.nav-indicator');
+let tabImpact=[];
+document.addEventListener('click', e=>{
+ const link=e.target?.closest?.('.navlinks a');
+ if(!menuLinks.includes(link)||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const reel=link.querySelector('.nav-reel'),track=link.querySelector('.nav-reel-track');
+ if(!reel?.animate||!track?.animate)return;
+ const pressed=getComputedStyle(reel).transform;
+ const labelPosition=getComputedStyle(track).transform;
+ for(const effect of tabImpact)effect.cancel();
+ tabImpact=[reel.animate([
+  {transform:pressed},
+  {transform:'translateY(2px) scale(.93,.82)',offset:.13,easing:'cubic-bezier(.17,.72,.25,1)'},
+  {transform:'translateY(-2px) scale(1.035,1.065)',offset:.53,easing:'ease-out'},
+  {transform:'translateY(0) scale(1)'}
+ ],{duration:410}),track.animate([
+  {transform:labelPosition},{transform:'translateY(-50%)'}
+ ],{duration:275,easing:'cubic-bezier(.2,.7,.25,1)'})];
+},true);
 function aimTab(link){indicator.style.left=link.offsetLeft+'px';indicator.style.width=link.offsetWidth+'px'}
 function setActive(link){for(const a of menuLinks){a.classList.toggle('active',a===link);if(a===link)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}aimTab(link)}
 function point(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('.navlinks a')}
