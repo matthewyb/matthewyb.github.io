@@ -20,7 +20,7 @@ test('browser tabs have a real 32px favicon', () => {
 });
 
 test('shared links include a dedicated social preview', () => {
-  const image = html.match(/<meta property="og:image" content="https:\/\/cje6od\.is-a\.dev\/(assets\/[^\"]+)"/);
+  const image = html.match(/<meta property="og:image" content="https:\/\/cje6od\.my\.id\/(assets\/[^\"]+)"/);
   assert.ok(image, 'expected an absolute social preview URL');
   assert.match(html, /property="og:title"/);
   assert.match(html, /property="og:image:alt"/);

@@ -62,9 +62,9 @@ class SitePolishTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn('rel="canonical" href="https://cje6od.is-a.dev/"', html)
-        self.assertIn("https://cje6od.is-a.dev/sitemap.xml", robots)
-        self.assertIn("<loc>https://cje6od.is-a.dev/</loc>", sitemap)
+        self.assertIn('rel="canonical" href="https://cje6od.my.id/"', html)
+        self.assertIn("https://cje6od.my.id/sitemap.xml", robots)
+        self.assertIn("<loc>https://cje6od.my.id/</loc>", sitemap)
 
     def test_mobile_navigation_does_not_overlay_content(self):
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
