@@ -24,6 +24,11 @@ class EntryParser(HTMLParser):
 
 
 class SitePolishTests(unittest.TestCase):
+    def test_music_volume_defaults_to_three_percent(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(html, r'<input\b[^>]*id="level"[^>]*\bvalue="3"[^>]*>')
+        self.assertIn('<output for="level">3%</output>', html)
+
     def test_entry_offers_sound_and_quiet_choices(self):
         parser = EntryParser()
         parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
