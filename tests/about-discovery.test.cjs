@@ -5,10 +5,10 @@ const { join } = require('node:path');
 const path = name => join(__dirname, '..', name);
 const read = name => readFileSync(path(name), 'utf8');
 
-test('the homepage bio introduces Barran without changing the site title or entry', () => {
+test('the homepage identifies Barran without removing the entry choice', () => {
   const html = read('index.html');
   assert.match(html, /<div class="story">\s*<p>i’m barran, also known as barski \(@cje6od\)\. if we just met/);
-  assert.match(html, /<title>barski<\/title>/);
+  assert.match(html, /<title>Barran \(Barski \/ cje6od\) — Personal Site<\/title>/);
   assert.match(html, /data-sound="on"/);
 });
 

@@ -58,6 +58,12 @@ class SitePolishTests(unittest.TestCase):
         self.assertIn("enter.querySelectorAll('button')", script)
         self.assertIn("dataset.sound!=='off'", script)
 
+    def test_homepage_identifies_barran_in_title_and_visible_intro(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Barran (Barski / cje6od) — Personal Site</title>", html)
+        hero = html.split('<section class="hero">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('i’m barran — also known as barski and @cje6od.', hero)
+
     def test_public_urls_use_custom_domain(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
