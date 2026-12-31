@@ -54,13 +54,15 @@ class SitePolishTests(unittest.TestCase):
         self.assertIn("enter.querySelectorAll('button')", script)
         self.assertNotIn("dataset.sound!=='off'", script)
 
-    def test_public_urls_use_fork_domain(self):
+    def test_public_urls_use_verified_custom_domain(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn('rel="canonical" href="https://matthewyb.github.io/"', html)
-        self.assertIn("https://matthewyb.github.io/sitemap.xml", robots)
-        self.assertIn("<loc>https://matthewyb.github.io/</loc>", sitemap)
+        self.assertIn('rel="canonical" href="https://aldeen.my.id/"', html)
+        self.assertIn('property="og:url" content="https://aldeen.my.id/"', html)
+        self.assertIn("https://aldeen.my.id/sitemap.xml", robots)
+        self.assertIn("<loc>https://aldeen.my.id/</loc>", sitemap)
+        self.assertNotIn("https://matthewyb.github.io/", html + robots + sitemap)
 
     def test_mobile_navigation_does_not_overlay_content(self):
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")

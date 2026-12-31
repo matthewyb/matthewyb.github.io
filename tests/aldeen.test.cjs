@@ -14,7 +14,7 @@ test('About renders Aldeen’s three biography paragraphs verbatim', () => {
 });
 test('the page uses Aldeen’s identity and verified links without inherited music', () => {
   assert.match(html, /<title>Aldeen/);
-  assert.match(html, /rel="canonical" href="https:\/\/matthewyb\.github\.io\/"/);
+  assert.match(html, /rel="canonical" href="https:\/\/aldeen\.my\.id\/"/);
   assert.match(html, /href="https:\/\/github\.com\/matthewyb"/);
   assert.doesNotMatch(html, /barski|barran|cje6od|toydevcrux|scars-vocal/i);
 });
