@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="716" height="210" viewBox="0 0 716 210" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Aldeen — original angular wordmark</title>
+  <g id="wordmark" fill="none" stroke="#f3f3f3" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter">
+    <path id="a" d="M51 158 92 48 131 158 M65 125 115 125 M92 48 87 29 M51 158 41 178 M131 158 139 176"/>
+    <path id="l" d="M164 57 164 157 235 157 M164 57 155 35 M235 157 251 177"/>
+    <path id="d" d="M271 56 271 157 307 157 Q347 157 347 108 Q347 56 307 56 Z M271 56 259 36 M347 108 360 101 M271 157 260 176"/>
+    <path id="e-one" d="M386 57 458 57 M386 57 386 157 458 157 M386 106 444 106 M386 57 373 38 M458 57 473 39 M458 157 472 176"/>
+    <path id="e-two" d="M493 57 565 57 M493 57 493 157 565 157 M493 106 550 106 M493 57 481 37 M565 57 578 39 M565 157 580 176"/>
+    <path id="n" d="M601 158 601 56 668 158 668 56 M601 56 590 38 M668 56 680 37 M668 158 679 177"/>
+  </g>
+  <g fill="none" stroke="#bcbcbc" stroke-width="1" stroke-linecap="round" opacity=".75">
+    <path d="M75 120 92 66 107 111 M170 83 170 144 225 150 M281 72 303 72 Q330 72 335 105 M391 66 450 66 M392 114 432 114 M499 66 555 66 M500 114 540 114 M608 144 608 80 655 149"/>
+    <path d="M56 155 76 142 M125 148 134 154 M164 129 153 141 M279 133 263 141 M344 131 355 146 M386 135 373 146 M455 142 466 136 M493 135 480 146 M563 142 574 137 M607 112 590 115 M661 91 681 84"/>
+  </g>
+  <g fill="#f3f3f3">
+    <path d="m85 58 7-30 4 30ZM154 58l9-31 5 33ZM261 56l10-26 5 29ZM375 56l9-28 6 28ZM482 55l11-29 5 29ZM592 57l10-29 4 29ZM669 57l10-29-5 34Z"/>
+  </g>
+</svg>

@@ -9,34 +9,25 @@ class EntryParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.entry_buttons = []
-        self.in_entry = False
+        self.entry_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "div" and attrs.get("id") == "enter":
-            self.in_entry = True
-        if self.in_entry and tag == "button":
+        if tag == "div" and (self.entry_depth or attrs.get("id") == "enter"):
+            self.entry_depth += 1
+        if self.entry_depth and tag == "button":
             self.entry_buttons.append(attrs)
 
     def handle_endtag(self, tag):
-        if tag == "div" and self.in_entry:
-            self.in_entry = False
+        if tag == "div" and self.entry_depth:
+            self.entry_depth -= 1
 
 
 class SitePolishTests(unittest.TestCase):
-    def test_music_volume_defaults_to_three_percent(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertRegex(html, r'<input\b[^>]*id="level"[^>]*\bvalue="3"[^>]*>')
-        self.assertIn('<output for="level">3%</output>', html)
-
-    def test_entry_offers_sound_and_quiet_choices(self):
+    def test_entry_has_one_button(self):
         parser = EntryParser()
         parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
-        self.assertEqual(
-            {button.get("data-sound") for button in parser.entry_buttons},
-            {"on", "off"},
-        )
-        self.assertTrue(all(button.get("type") == "button" for button in parser.entry_buttons))
+        self.assertEqual(parser.entry_buttons, [{"type": "button"}])
 
     def test_entry_traps_focus_and_supports_escape(self):
         script = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
@@ -55,27 +46,21 @@ class SitePolishTests(unittest.TestCase):
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
         self.assertNotIn(".hero{padding-top:100px!important}", css)
 
-    def test_assets_are_cache_busted_and_stale_markup_is_supported(self):
+    def test_assets_are_cache_busted_and_the_entry_button_is_wired(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         script = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
         self.assertIn("site.css?v=", html)
         self.assertIn("site.js?v=", html)
         self.assertIn("enter.querySelectorAll('button')", script)
-        self.assertIn("dataset.sound!=='off'", script)
+        self.assertNotIn("dataset.sound!=='off'", script)
 
-    def test_homepage_identifies_barran_in_title_and_visible_intro(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("<title>Barran (Barski / cje6od) — Personal Site</title>", html)
-        hero = html.split('<section class="hero">', 1)[1].split('</section>', 1)[0]
-        self.assertIn('i’m barran — also known as barski and @cje6od.', hero)
-
-    def test_public_urls_use_custom_domain(self):
+    def test_public_urls_use_fork_domain(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn('rel="canonical" href="https://cje6od.my.id/"', html)
-        self.assertIn("https://cje6od.my.id/sitemap.xml", robots)
-        self.assertIn("<loc>https://cje6od.my.id/</loc>", sitemap)
+        self.assertIn('rel="canonical" href="https://matthewyb.github.io/"', html)
+        self.assertIn("https://matthewyb.github.io/sitemap.xml", robots)
+        self.assertIn("<loc>https://matthewyb.github.io/</loc>", sitemap)
 
     def test_mobile_navigation_does_not_overlay_content(self):
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")

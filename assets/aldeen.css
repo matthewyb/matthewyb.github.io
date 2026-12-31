@@ -1,0 +1,34 @@
+:root{--ink:#f1f1f1;--line:#c0c0c03b;--aldeen-accent:#cccccc}
+body{background:#000000}
+.bg{inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);aspect-ratio:auto;mask-image:none;filter:blur(2px);background:linear-gradient(90deg,#000000fc 0%,#000000ec 55%,#000000d9 100%),url('images/aldeen-wallpaper.jpg') right center/cover no-repeat #000000}
+@media(max-width:700px){.bg{background-image:linear-gradient(#000000dc,#000000f5),url('images/aldeen-wallpaper.jpg')}}
+nav[aria-label="Main"]{background:#000000;border-color:var(--line)}
+nav .logo .nav-mark{width:40px;height:40px}
+nav .nav-indicator::after{background:var(--aldeen-accent)}
+#enter{background:#000000!important;transition:opacity .38s ease,visibility 0s;overflow:auto}
+#enter::before,#enter::after{display:none}
+#enter.hide{opacity:0;visibility:hidden;transition:opacity .38s ease,visibility 0s .38s}
+.entry-lockup{display:grid;justify-items:center;gap:6px;padding:16px;text-align:center}
+#entry-title{margin:0;color:#ededed;font:400 24px/1.2 Georgia,serif;letter-spacing:.06em}
+#enter .enter-actions{display:block;width:auto}
+#enter .enter-actions button{min-width:76px;min-height:44px;padding:8px 12px;border:0;border-radius:0;background:none;color:#b8b8b8;font:500 11px/1 var(--label);letter-spacing:.16em;text-transform:uppercase}
+#enter .enter-actions button:hover{color:#ffffff;text-decoration:underline;text-underline-offset:5px}
+#enter .enter-actions button:focus-visible{outline:1px solid #777777;outline-offset:0}
+@media(prefers-reduced-motion:reduce){#enter,#enter.hide{transition:none}}
+.hero .lead,#about h2 em{color:var(--aldeen-accent)}
+.hero .scroll::after{display:none}
+.story{background:none;color:#e2e2e2}
+.story p:last-child{font-style:normal;color:inherit}
+#world .world,#links .links .link{background:#111111}
+.panel-controls button{background:#111111}
+@media(max-width:800px){:root{--mobile-header:calc(114px + env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){.bg{transform:none!important}}
+
+.music-control{display:flex;align-items:center;gap:8px;margin-left:auto;color:#bdbdbd;font:500 12px var(--reading);white-space:nowrap}
+.music-control[hidden]{display:none}
+.music-control button{min-height:44px;min-width:52px;padding:0 6px;border:0;background:none;color:#eee;cursor:pointer}
+.music-control button:hover{color:#fff;text-decoration:underline}
+.music-control input{width:clamp(45px,7vw,94px);height:44px;margin:0;accent-color:#ddd;cursor:pointer}
+.music-control output{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+#music-status[data-playing]{color:#eee}
+@media(max-width:800px){.music-control{grid-column:2;grid-row:1;gap:4px}.music-control input{width:clamp(44px,16vw,78px)}}

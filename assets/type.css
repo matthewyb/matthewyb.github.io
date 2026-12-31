@@ -1,0 +1,6 @@
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/cinzel-latin.woff2) format('woff2')}
+:root{--reading:'Manrope',sans-serif;--display:'Cinzel',serif;--label:var(--reading)}
+body,button,input,output,nav .navlinks a,.music-control,#top .story,#top .world p,#top footer{font-family:var(--reading)}
+#entry-title{font-family:var(--display)}
+#top .section h2,#top .section h2 em,#top .world h3,#top .hero .lead,nav .header-name,#links .link{font-family:var(--display)}

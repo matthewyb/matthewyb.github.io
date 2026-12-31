@@ -1,6 +1,7 @@
-/* Find Me: compact two-column directory with a full-width player. */
-#links .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#links .links .link{grid-template-columns:23px minmax(0,1fr) auto;min-height:54px;gap:8px;padding:0 11px!important;border-color:#ffffff29!important;border-radius:10px;background:#131313;font-size:clamp(16px,1.65vw,26px);--link-glow:#ffffff2e}
+/* Find Me: one full-width link with independent label and arrow columns. */
+#links .links{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#links .links .link{grid-template-columns:minmax(0,1fr) auto;min-height:54px;gap:12px;padding:0 11px!important;border-color:#ffffff29!important;border-radius:10px;background:#131313;font-size:clamp(16px,1.65vw,26px);--link-glow:#ffffff2e}
+#links .link .link-label{min-width:0;overflow-wrap:anywhere;color:inherit!important;font:inherit;letter-spacing:inherit}
 #links .link b{width:28px;height:28px;border-radius:8px}
 #links .link:is(:hover,:focus-visible){transform:translateY(-2px);background:#252525;border-color:#ffffff8c!important;box-shadow:0 5px 14px #0008!important}
 #links .link:is(:hover,:focus-visible) b{transform:translate(2px,-2px);background:#fff;color:#111!important}
